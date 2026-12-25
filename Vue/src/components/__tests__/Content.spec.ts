@@ -8,4 +8,9 @@ describe('FormContent', () => {
     const wrapper = mount(Content);
     expect(wrapper.text()).toContain('Personal Information');
   });
+
+  it('renders the DevExtreme widget', () => {
+    const wrapper = mount(Content);
+    expect(wrapper.find('.dx-widget').exists()).toBe(true);
+  });
 });
