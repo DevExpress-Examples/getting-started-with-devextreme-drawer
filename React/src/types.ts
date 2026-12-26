@@ -1,10 +1,6 @@
-export interface Employee {
-  name: string;
-  position: string;
-  hireDate: Date;
-  officeNumber: number;
-  phone: string;
-  skype: string;
-  email: string;
-  notes: string;
+export interface NavigationItem {
+  id: number;
+  text: string;
+  icon: string;
+  path: string;
 }

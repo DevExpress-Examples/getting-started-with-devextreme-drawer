@@ -19,7 +19,8 @@
     "devextreme-dist": "26.2.3",
     "devextreme-react": "26.2.3",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

@@ -1,110 +1,61 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { Route, Routes, Navigate } from 'react-router-dom';
 import './App.css';
 import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
-import Form, {
-  SimpleItem,
-  GroupItem,
-  ButtonItem,
-  NumericRule,
-  EmailRule,
-  ButtonOptions,
-} from 'devextreme-react/form';
-import CheckBox from 'devextreme-react/check-box';
-// Required for Form editorType="dxTextArea" to work properly
-import 'devextreme-react/text-area';
-import notify from 'devextreme/ui/notify';
-import type { CheckBoxTypes } from 'devextreme-react/check-box';
-import type { Employee } from './types';
-
-const employee: Employee = {
-  name: 'John Heart',
-  position: 'CEO',
-  hireDate: new Date('1995/01/15'),
-  officeNumber: 901,
-  phone: '+1(213) 555-9392',
-  skype: 'jheart_DX_skype',
-  email: 'jheart@dx-email.com',
-  notes: 'John has been in the Audio/Video industry since 1990. He has led DevAV as its CEO since 2003.',
-};
+import type { ButtonTypes } from 'devextreme-react/button';
+import Drawer from 'devextreme-react/drawer';
+import Toolbar, { Item } from 'devextreme-react/toolbar';
+import NavigationList from './components/NavigationList';
+import Inbox from './views/Inbox';
+import SentMail from './views/SentMail';
+import Spam from './views/Spam';
+import Trash from './views/Trash';
 
 function App(): JSX.Element {
-  const [isFormReadOnly, setIsFormReadOnly] = useState<boolean>(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
 
-  const handleSubmit = useCallback((e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    notify('Form submitted successfully!', 'success', 2000);
-  }, []);
+  const menuButtonOptions = useMemo<ButtonTypes.Properties>(() => ({
+    icon: 'menu',
+    stylingMode: 'text',
+    onClick: () => setIsDrawerOpen((opened) => !opened),
+  }), []);
 
-  const onCheckBoxValueChanged = useCallback(
-    (e: CheckBoxTypes.ValueChangedEvent) => {
-      setIsFormReadOnly(e.value ?? false);
-      const message = e.value ? 'Form is now read-only' : 'Form is now editable';
-      notify(message, 'info', 1500);
-    },
-    [],
+  const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
+
+  const renderNavigationList = useCallback(
+    () => <NavigationList onNavigated={closeDrawer} />,
+    [closeDrawer],
   );
-
-  const submitButtonOptions = {
-    text: 'Submit',
-    type: 'success',
-    useSubmitBehavior: true,
-  };
 
   return (
     <div id="app-container">
-      <form id="form-container" onSubmit={handleSubmit}>
-        <Form
-          formData={employee}
-          labelLocation="top"
-          showColonAfterLabel={false}
-          readOnly={isFormReadOnly}
-        >
-          <GroupItem caption="Personal Information" colCount={2}>
-            <SimpleItem
-              dataField="name"
-              isRequired={true}
-            />
-            <SimpleItem dataField="position" />
-            <SimpleItem
-              dataField="hireDate"
-              editorType="dxDateBox"
-            />
-            <SimpleItem
-              dataField="officeNumber"
-              isRequired={true}
-            >
-              <NumericRule message="Office number must be a number" />
-            </SimpleItem>
-          </GroupItem>
-
-          <GroupItem caption="Contact Information" colCount={2}>
-            <SimpleItem dataField="phone" />
-            <SimpleItem dataField="skype" />
-            <SimpleItem dataField="email" colSpan={2}>
-              <EmailRule message="Email is invalid" />
-            </SimpleItem>
-          </GroupItem>
-
-          <GroupItem caption="Additional Information">
-            <SimpleItem
-              dataField="notes"
-              editorType="dxTextArea"
-            />
-          </GroupItem>
-
-          <ButtonItem>
-            <ButtonOptions {...submitButtonOptions} />
-          </ButtonItem>
-        </Form>
-      </form>
-
-      <div id="check-box">
-        <CheckBox
-          text="Make form read-only"
-          value={isFormReadOnly}
-          onValueChanged={onCheckBoxValueChanged}
+      <Toolbar id="toolbar">
+        <Item
+          widget="dxButton"
+          location="before"
+          options={menuButtonOptions}
         />
-      </div>
+      </Toolbar>
+
+      <Drawer
+        id="drawer"
+        openedStateMode="overlap"
+        revealMode="expand"
+        height={250}
+        minSize={37}
+        opened={isDrawerOpen}
+        render={renderNavigationList}
+      >
+        <div className="view">
+          <Routes>
+            <Route path="/inbox" element={<Inbox />} />
+            <Route path="/sent-mail" element={<SentMail />} />
+            <Route path="/trash" element={<Trash />} />
+            <Route path="/spam" element={<Spam />} />
+            <Route path="*" element={<Navigate to="/inbox" replace />} />
+          </Routes>
+        </div>
+      </Drawer>
     </div>
   );
 }
