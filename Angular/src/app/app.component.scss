@@ -1,17 +1,29 @@
-#app-container {
+:host {
+  display: block;
   width: 900px;
-  position: relative;
   margin: 50px auto;
 }
 
-#form {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #fff;
+#toolbar {
+  padding: 5px 0;
+  background-color: rgb(191 191 191 / 15%);
 }
 
-#check-box {
-  margin-top: 15px;
-  padding: 10px 0;
+.view {
+  padding: 10px;
+}
+
+.navigation-link {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.navigation-link .dx-list-item-icon {
+  margin-right: 16px;
+}
+
+::ng-deep #drawer .dx-overlay-content {
+  background-color: lightgray;
 }

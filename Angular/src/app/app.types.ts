@@ -1,16 +1,6 @@
-export interface Employee {
-  name: string;
-  position: string;
-  hireDate: Date;
-  officeNumber: number;
-  phone: string;
-  skype: string;
-  email: string;
-  notes: string;
-}
-
-export interface SubmitButtonOptions {
+export interface NavigationItem {
+  id: number;
   text: string;
-  type: string;
-  useSubmitBehavior: boolean;
+  icon: string;
+  path: string;
 }

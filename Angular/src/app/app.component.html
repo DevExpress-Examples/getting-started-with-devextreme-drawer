@@ -1,69 +1,39 @@
-<div id="app-container">
-  <form id="form" (submit)="handleSubmit($event)">
-    <dx-form
-      [formData]="employee"
-      labelLocation="top"
-      [showColonAfterLabel]="false"
-      [readOnly]="isFormReadOnly()"
+<dx-toolbar id="toolbar">
+  <dxi-toolbar-item
+    widget="dxButton"
+    location="before"
+    [options]="menuButtonOptions"
+  ></dxi-toolbar-item>
+</dx-toolbar>
+
+<dx-drawer
+  id="drawer"
+  template="navigationTemplate"
+  openedStateMode="overlap"
+  revealMode="expand"
+  [height]="250"
+  [minSize]="37"
+  [(opened)]="isDrawerOpen"
+>
+  <div *dxTemplate="let data of 'navigationTemplate'">
+    <dx-list
+      itemTemplate="linkTemplate"
+      selectionMode="single"
+      [items]="navigation"
+      [width]="200"
+      (onSelectionChanged)="isDrawerOpen.set(false)"
     >
-      <dxi-form-item
-        itemType="group"
-        caption="Personal Information"
-        [colCount]="2"
+      <a
+        *dxTemplate="let link of 'linkTemplate'"
+        class="navigation-link"
+        [routerLink]="['/', link.path]"
       >
-        <dxi-form-item dataField="name" [isRequired]="true">
-          <dxi-form-validation-rule
-            type="required"
-            message="Name is required"
-          ></dxi-form-validation-rule>
-        </dxi-form-item>
-        <dxi-form-item dataField="position"></dxi-form-item>
-        <dxi-form-item
-          dataField="hireDate"
-          editorType="dxDateBox"
-        ></dxi-form-item>
-        <dxi-form-item dataField="officeNumber" [isRequired]="true">
-          <dxi-form-validation-rule
-            type="numeric"
-            message="This field should contain a number"
-          ></dxi-form-validation-rule>
-        </dxi-form-item>
-      </dxi-form-item>
-
-      <dxi-form-item
-        itemType="group"
-        caption="Contact Information"
-        [colCount]="2"
-      >
-        <dxi-form-item dataField="phone"></dxi-form-item>
-        <dxi-form-item dataField="skype"></dxi-form-item>
-        <dxi-form-item dataField="email" [colSpan]="2">
-          <dxi-form-validation-rule
-            type="email"
-            message="Email is invalid"
-          ></dxi-form-validation-rule>
-        </dxi-form-item>
-      </dxi-form-item>
-
-      <dxi-form-item itemType="group" caption="Additional Information">
-        <dxi-form-item
-          dataField="notes"
-          editorType="dxTextArea"
-        ></dxi-form-item>
-      </dxi-form-item>
-
-      <dxi-form-item
-        itemType="button"
-        [buttonOptions]="submitButtonOptions"
-      ></dxi-form-item>
-    </dx-form>
-  </form>
-
-  <div id="check-box">
-    <dx-check-box
-      text="Make form read-only"
-      [(value)]="isFormReadOnly"
-      (onValueChanged)="onReadOnlyChanged()"
-    ></dx-check-box>
+        <i class="dx-icon dx-list-item-icon dx-icon-{{ link.icon }}"></i>
+        <span>{{ link.text }}</span>
+      </a>
+    </dx-list>
   </div>
-</div>
+  <div class="view">
+    <router-outlet></router-outlet>
+  </div>
+</dx-drawer>
