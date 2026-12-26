@@ -16,16 +16,20 @@ This repository stores the code examples of the Drawer component for the [Gettin
 - **Angular**
     - [app.component.html](Angular/src/app/app.component.html)
     - [app.component.ts](Angular/src/app/app.component.ts)
+    - [app.routes.ts](Angular/src/app/app.routes.ts)
 - **jQuery**
     - [index.js](jQuery/src/index.js)
+    - [index.html](jQuery/src/index.html)
 - **React**
     - [App.tsx](React/src/App.tsx)
+    - [NavigationList.tsx](React/src/components/NavigationList.tsx)
 - **Vue**
     - [App.vue](Vue/src/App.vue)
-    - [FormContent.vue](Vue/src/components/FormContent.vue)
+    - [NavigationList.vue](Vue/src/components/NavigationList.vue)
+    - [index.ts](Vue/src/router/index.ts)
 - **ASP.NET Core**    
-    - [Index.cshtml](ASP.NET%20Core/Views/Home/Index.cshtml)
     - [_Layout.cshtml](ASP.NET%20Core/Views/Shared/_Layout.cshtml)
+    - [HomeController.cs](ASP.NET%20Core/Controllers/HomeController.cs)
 
 ## Documentation
 
