@@ -5,9 +5,6 @@ import type { NavigationItem } from '../types';
 
 const emit = defineEmits<{ navigated: [] }>();
 
-// The item template renders a plain anchor: RouterLink rewrites the class attribute
-// on navigation and removes the classes that DxList adds to the item's root element
-
 const navigation: NavigationItem[] = [
   {
     id: 1, text: 'Inbox', icon: 'message', path: 'inbox',
@@ -32,6 +29,8 @@ const navigation: NavigationItem[] = [
     item-template="link"
     @selection-changed="emit('navigated')"
   >
+    <!-- The item template renders a plain anchor: RouterLink rewrites the class attribute
+    on navigation and removes the classes that DxList adds to the item's root element -->
     <template #link="{ data }">
       <RouterLink
         v-slot="{ href, navigate }"
